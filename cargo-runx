@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# 获取 bin 名称(取第一个
+BIN_NAME=$(grep -A1 '\[\[bin\]\]' Cargo.toml | grep '^name = ' | head -1 | sed 's/name = "\(.*\)"/\1/')
+
+# 如果没有 bin 使用package
+if [ -z "$BIN_NAME" ]; then
+    BIN_NAME=$(grep -m1 '^name = ' Cargo.toml | sed 's/name = "\(.*\)"/\1/')
+fi
+
+cargo build
+
+if [ $? -eq 0 ]; then
+    chmod +x "target/debug/$BIN_NAME"
+    ./"target/debug/$BIN_NAME"
+fi
