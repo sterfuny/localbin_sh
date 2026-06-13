@@ -1,0 +1,4 @@
+#!/bin/bash
+for file in "$@"; do # 遍历
+    ffmpeg -i "$file" -c:a libmp3lame -b:a 320k "${file%.*}.mp3"
+done
