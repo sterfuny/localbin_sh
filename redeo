@@ -1,0 +1,10 @@
+#!/bin/bash
+for file in "$@"; do # 遍历
+    base="${file%.*}" 
+    if [[ "$base" == *_re ]]; then
+        echo "Skipping $file"
+        continue
+    fi
+
+    ffmpeg -i "$file" -loglevel error -stats "${file%.*}_re.${file##*.}"
+done
